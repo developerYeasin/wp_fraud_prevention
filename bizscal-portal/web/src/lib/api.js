@@ -1,5 +1,18 @@
 const TOKEN_KEY = 'bizscal.token';
 
+/**
+ * Where the API lives.
+ *
+ * Default is the relative path `/api`, which covers the two common setups:
+ * in development Vite proxies it to the API port, and in production it works
+ * as-is when the site and the API share an origin.
+ *
+ * Set VITE_API_URL at build time when the API is on its own host, e.g.
+ * VITE_API_URL=https://api.bizscal.com/api — the server's CORS origin
+ * (WEB_URL) must then name this site.
+ */
+export const API_BASE = String(import.meta.env.VITE_API_URL || '/api').replace(/\/+$/, '');
+
 export function getToken() {
   try {
     return localStorage.getItem(TOKEN_KEY) || '';
@@ -28,7 +41,7 @@ export async function api(path, { method = 'GET', body, signal } = {}) {
   const token = getToken();
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  const response = await fetch(`/api${path}`, {
+  const response = await fetch(`${API_BASE}${path}`, {
     method,
     headers,
     signal,

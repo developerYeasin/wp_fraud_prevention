@@ -58,7 +58,7 @@ class BFP_Settings {
 			'otp_message'          => 'Your verification code is {code}',
 
 			// Portal / licensing
-			'portal_url'             => 'https://portal.bizscal.com',
+			'portal_url'             => 'https://fraudpreventionapi.bizscal.com',
 			'prefer_proxy'           => 1,       // Route API calls through the portal when licensed.
 
 			// Meta Conversions API (Purchase on confirmation)

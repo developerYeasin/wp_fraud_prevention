@@ -433,7 +433,7 @@ class BFP_Admin {
 				self::toggle_row( 'trust_proxy', __( 'Trust proxy headers', 'bizscal-fraud' ), __( 'Enable when behind Cloudflare/Nginx so the real client IP is used.', 'bizscal-fraud' ) );
 				self::number_row( 'auto_unblock_days', __( 'Auto-unblock after (days)', 'bizscal-fraud' ), __( '0 = never auto-unblock manual entries.', 'bizscal-fraud' ), 0, 3650 );
 				self::number_row( 'retention_days', __( 'Keep records for (days)', 'bizscal-fraud' ), __( 'Blocked orders and logs older than this are deleted automatically.', 'bizscal-fraud' ), 1, 3650 );
-				self::text_row( 'portal_url', __( 'Portal URL', 'bizscal-fraud' ), __( 'Where your Bizscal account lives. Leave the default unless you self-host.', 'bizscal-fraud' ), 'url', 'https://portal.bizscal.com' );
+				self::text_row( 'portal_url', __( 'Portal URL', 'bizscal-fraud' ), __( 'Where your Bizscal account lives. Leave the default unless you self-host.', 'bizscal-fraud' ), 'url', 'https://fraudpreventionapi.bizscal.com' );
 				self::toggle_row( 'prefer_proxy', __( 'Use the portal for API calls', 'bizscal-fraud' ), __( 'Recommended. Courier lookups and Meta events go through your licensed account instead of keys stored on this site.', 'bizscal-fraud' ) );
 				?>
 			</div>

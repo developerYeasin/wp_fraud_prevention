@@ -30,6 +30,38 @@ npm run dev
 The Vite dev server proxies `/api` to `localhost:4000`, so the browser stays on
 one origin and there is no CORS setup in development.
 
+## Pointing the frontend at an API
+
+`VITE_API_URL` decides where the browser sends requests. It is read once, at
+**build** time, so a change needs a rebuild — not just a restart.
+
+| Setup | `VITE_API_URL` | Notes |
+|---|---|---|
+| Development | leave unset | Falls back to `/api`; Vite proxies it to `VITE_DEV_API_TARGET`. |
+| Site and API share an origin | leave unset | `/api` resolves against whatever host serves the page. |
+| API on its own host | `https://api.example.com/api` | Include the `/api` path. Set the API's `WEB_URL` to this site's origin or CORS will block it. |
+
+```bash
+# same-origin deployment (nginx serves the build and proxies /api)
+npm run build
+
+# separate API host
+VITE_API_URL=https://api.bizscal.com/api npm run build
+```
+
+A trailing slash is harmless — it is stripped before the path is appended.
+
+`VITE_DEV_API_TARGET` only affects `npm run dev` / `npm run preview`; it is not
+part of a production build. Copy `web/.env.example` to `web/.env` to set these
+locally.
+
+Two related settings live elsewhere:
+
+- **`WEB_URL`** in `server/.env` — the CORS origin in production, and where
+  payment gateways send the customer back after checkout.
+- **Portal URL** in the WordPress plugin settings — the API origin the plugin
+  itself calls (without the `/api` suffix; the plugin appends its own path).
+
 **Bootstrap admin:** the credentials in `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
 Change the password on first sign-in. The first account to register through the
 web form also becomes an admin — after that everyone is a client.
@@ -89,9 +121,27 @@ plan means unlimited. Exceeding it returns `429` with `reason: quota_exceeded`.
 
 ## Deploying
 
+> **Never ship the placeholder secrets.** The values in `.env.example` (and any
+> copied from a development `.env`) are public knowledge. Anyone holding the
+> `JWT_SECRET` can forge an admin token for your API; anyone holding the
+> `ENCRYPTION_KEY` can decrypt the stored bdcourier key. Generate fresh ones:
+>
+> ```bash
+> node -e "const c=require('node:crypto');> console.log('JWT_SECRET='+c.randomBytes(32).toString('hex'));> console.log('ENCRYPTION_KEY='+c.randomBytes(32).toString('hex'))"
+> ```
+>
+> Rotating `JWT_SECRET` signs everyone out (harmless). Rotating
+> `ENCRYPTION_KEY` makes stored API keys unreadable — re-enter them under
+> **Admin → API keys** afterwards.
+>
+> `NODE_ENV=production` also matters for more than logging: in development the
+> API reflects **any** CORS origin and returns internal error messages in
+> responses.
+
 1. Set `NODE_ENV=production`, a real `WEB_URL`, and fresh 64-hex-char secrets
-   for `JWT_SECRET` and `ENCRYPTION_KEY`.
-2. `npm run build` in `web/`, then serve `web/dist` as static files.
+   for `JWT_SECRET` and `ENCRYPTION_KEY`. Change the seeded admin password.
+2. `npm run build` in `web/`, then serve `web/dist` as static files. If the
+   API is on another host, build with `VITE_API_URL` set (see above).
 3. Run the API behind TLS. The plugin talks to it over HTTPS.
 4. Point the plugin's **Portal URL** setting at your deployed API origin.
 
