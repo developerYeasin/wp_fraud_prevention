@@ -1,0 +1,89 @@
+- generic [ref=f4e3]:
+  - generic [ref=f4e4]:
+    - generic [ref=f4e5]:
+      - generic [ref=f4e6]: B
+      - generic [ref=f4e7]:
+        - heading "Fraud Prevention" [level=1] [ref=f4e8]
+        - paragraph [ref=f4e9]: Bizscal · Lifetime plan
+    - generic [ref=f4e10]:
+      - generic [ref=f4e11]: Test mode
+      - link "Protection on" [ref=f4e12] [cursor=pointer]:
+        - /url: "#"
+  - navigation [ref=f4e15]:
+    - link "Settings" [ref=f4e16] [cursor=pointer]:
+      - /url: "#"
+    - link "Dashboard" [ref=f4e17] [cursor=pointer]:
+      - /url: "#"
+    - link "Blocked Orders" [ref=f4e18] [cursor=pointer]:
+      - /url: "#"
+    - link "Courier Check" [ref=f4e19] [cursor=pointer]:
+      - /url: "#"
+    - link "Block / Allow Lists" [ref=f4e20] [cursor=pointer]:
+      - /url: "#"
+    - link "Activity Log" [ref=f4e21] [cursor=pointer]:
+      - /url: "#"
+  - generic [ref=f4e22]:
+    - generic [ref=f4e23]:
+      - generic [ref=f4e24]:
+        - generic [ref=f4e25]:
+          - heading "License" [level=2] [ref=f4e26]
+          - paragraph [ref=f4e27]: Connects this site to your Bizscal account. Courier lookups and Meta events are then handled by the portal, so no API keys are needed here.
+        - generic [ref=f4e28]: Active
+      - generic [ref=f4e29]:
+        - generic [ref=f4e30]:
+          - generic [ref=f4e31]: Plan
+          - strong [ref=f4e32]: Lifetime
+        - generic [ref=f4e33]:
+          - generic [ref=f4e34]: Expires
+          - strong [ref=f4e35]: Never
+        - generic [ref=f4e36]:
+          - generic [ref=f4e37]: Lookups this month
+          - strong [ref=f4e38]: 12 / 1000
+        - generic [ref=f4e39]:
+          - generic [ref=f4e40]: This site
+          - strong [ref=f4e41]: megadiscountmart.xyz
+      - paragraph [ref=f4e42]:
+        - link "Refresh status" [ref=f4e43] [cursor=pointer]:
+          - /url: "#"
+        - link "Release this site" [ref=f4e44] [cursor=pointer]:
+          - /url: "#"
+    - generic [ref=f4e45]:
+      - heading "General" [level=2] [ref=f4e46]
+      - generic [ref=f4e47]:
+        - generic [ref=f4e48]:
+          - strong [ref=f4e49]: Enable fraud prevention
+          - generic [ref=f4e50]: Master switch for all checks.
+        - generic [ref=f4e51]:
+          - checkbox [checked]
+          - generic [ref=f4e52] [cursor=pointer]
+      - generic [ref=f4e53]:
+        - generic [ref=f4e54]:
+          - strong [ref=f4e55]: Test mode
+          - generic [ref=f4e56]: Don't block — only record what would have been blocked.
+        - generic [ref=f4e57]:
+          - checkbox
+          - generic [ref=f4e58] [cursor=pointer]
+      - generic [ref=f4e59]:
+        - generic [ref=f4e60]:
+          - strong [ref=f4e61]: Keep records for (days)
+          - generic [ref=f4e62]: Older blocked orders and logs are deleted automatically.
+        - spinbutton [ref=f4e63]: "90"
+      - generic [ref=f4e64]:
+        - strong [ref=f4e66]: Portal API URL
+        - generic [ref=f4e67]: The endpoint this plugin talks to.
+        - textbox [ref=f4e68]: https://fraudpreventionapi.bizscal.com
+      - paragraph [ref=f4e69]:
+        - button "Save Settings" [ref=f4e70] [cursor=pointer]
+    - generic [ref=f4e71]:
+      - generic [ref=f4e72]:
+        - generic [ref=f4e73]: Blocked today
+        - strong [ref=f4e74]: "14"
+      - generic [ref=f4e75]:
+        - generic [ref=f4e76]: Blocked this week
+        - strong [ref=f4e77]: "63"
+      - generic [ref=f4e78]:
+        - generic [ref=f4e79]: OTP sent
+        - strong [ref=f4e80]: "21"
+      - generic [ref=f4e81]:
+        - generic [ref=f4e82]: Lookups
+        - strong [ref=f4e83]: "112"

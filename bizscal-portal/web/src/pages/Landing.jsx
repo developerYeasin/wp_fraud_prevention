@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { api, money } from '../lib/api.js';
+import { api, isLifetimePlan, money } from '../lib/api.js';
 import { useAuth } from '../lib/auth.jsx';
 import '../styles/landing.css';
 
@@ -66,10 +66,11 @@ const COPY = {
       { t: 'Watch the waste drop', d: 'Fake orders get stopped at checkout, and your ad spend chases buyers who actually receive parcels.' },
     ],
 
-    pricingTitle: 'Simple yearly pricing',
-    pricingLead: 'Every plan includes all fraud layers. Pick one by how many sites and lookups you need.',
+    pricingTitle: 'One price, paid once',
+    pricingLead: 'Try it free for three days. Keep it forever for a single payment — no renewals, no subscription.',
     perYear: 'per year',
     perDays: (n) => `per ${n} days`,
+    oneTime: 'one-time payment',
     free: 'Free',
     sites: (n) => `${n} ${n === 1 ? 'website' : 'websites'}`,
     lookups: (n) => (n ? `${n.toLocaleString()} courier lookups / month` : 'Unlimited courier lookups'),
@@ -171,10 +172,11 @@ const COPY = {
       { t: 'লস কমতে দেখুন', d: 'ফেক অর্ডার চেকআউটেই আটকাবে, আর আপনার অ্যাড খরচ যাবে আসল ক্রেতাদের পেছনে।' },
     ],
 
-    pricingTitle: 'সহজ ইয়ারলি প্রাইসিং',
-    pricingLead: 'সব প্ল্যানেই সব ফ্রড লেয়ার আছে। কয়টা সাইট আর কত লুকআপ লাগবে সেই অনুযায়ী বেছে নিন।',
+    pricingTitle: 'একবার পেমেন্ট, আজীবন',
+    pricingLead: 'তিন দিন ফ্রি ব্যবহার করে দেখুন। পছন্দ হলে একবার পেমেন্ট করেই আজীবন — কোনো রিনিউ নেই।',
     perYear: 'প্রতি বছর',
     perDays: (n) => `প্রতি ${n} দিন`,
+    oneTime: 'একবারের পেমেন্ট',
     free: 'ফ্রি',
     sites: (n) => `${n}টি ওয়েবসাইট`,
     lookups: (n) => (n ? `মাসে ${n.toLocaleString()} কুরিয়ার লুকআপ` : 'আনলিমিটেড কুরিয়ার লুকআপ'),
@@ -287,14 +289,18 @@ function PricingCards({ t, plans }) {
       {plans.map((plan) => {
         const free = plan.priceBdt === 0;
         return (
-          <div className={`lp-plan${plan.slug === 'business' ? ' lp-plan-featured' : ''}`} key={plan.id}>
-            {plan.slug === 'business' ? <span className="lp-plan-tag">Most popular</span> : null}
+          <div className={`lp-plan${isLifetimePlan(plan) ? ' lp-plan-featured' : ''}`} key={plan.id}>
+            {isLifetimePlan(plan) ? <span className="lp-plan-tag">{t.oneTime}</span> : null}
             <h3>{plan.name}</h3>
             <div className="lp-plan-price">
               {free ? t.free : money(plan.priceBdt)}
               {!free ? (
                 <span className="lp-plan-per">
-                  {plan.intervalDays === 365 ? t.perYear : t.perDays(plan.intervalDays)}
+                  {isLifetimePlan(plan)
+                    ? t.oneTime
+                    : plan.intervalDays === 365
+                      ? t.perYear
+                      : t.perDays(plan.intervalDays)}
                 </span>
               ) : null}
             </div>

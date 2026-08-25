@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { api, formatDate, formatDateTime, money } from '../lib/api.js';
+import { api, formatDate, formatDateTime, isLifetimeDate, money } from '../lib/api.js';
 import { Alert, Badge, Empty, Spinner, useAsync } from '../components/ui.jsx';
 
 const RETURN_MESSAGE = {
@@ -74,7 +74,9 @@ export default function Billing() {
               </div>
               <div>
                 <div className="stat-label">Runs until</div>
-                <div style={{ fontSize: 18, fontWeight: 600, marginTop: 4 }}>{formatDate(subscription.currentPeriodEnd)}</div>
+                <div style={{ fontSize: 18, fontWeight: 600, marginTop: 4 }}>
+                  {isLifetimeDate(subscription.currentPeriodEnd) ? 'Never expires' : formatDate(subscription.currentPeriodEnd)}
+                </div>
               </div>
             </div>
             {['ACTIVE', 'TRIALING', 'PAST_DUE'].includes(subscription.status) ? (

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { api, daysUntil, formatDate, money } from '../lib/api.js';
+import { api, daysUntil, formatDate, isLifetimeDate, money } from '../lib/api.js';
 import { Alert, Badge, CopyKey, Empty, Spinner, UsageBar, useAsync } from '../components/ui.jsx';
 import { useAuth } from '../lib/auth.jsx';
 
@@ -12,7 +12,8 @@ export default function Dashboard() {
 
   const { subscription, licenses, payments, stats } = data;
   const primary = licenses[0];
-  const remaining = subscription ? daysUntil(subscription.currentPeriodEnd) : null;
+  const lifetime = subscription ? isLifetimeDate(subscription.currentPeriodEnd) : false;
+  const remaining = subscription && !lifetime ? daysUntil(subscription.currentPeriodEnd) : null;
   const expiringSoon = remaining !== null && remaining <= 7 && remaining >= 0;
 
   return (
@@ -50,11 +51,13 @@ export default function Dashboard() {
           </div>
         </div>
         <div className="stat">
-          <div className="stat-label">Renews / expires</div>
+          <div className="stat-label">{lifetime ? 'Licence' : 'Renews / expires'}</div>
           <div className="stat-value" style={{ fontSize: 20 }}>
-            {subscription ? formatDate(subscription.currentPeriodEnd) : '—'}
+            {!subscription ? '—' : lifetime ? 'Lifetime' : formatDate(subscription.currentPeriodEnd)}
           </div>
-          <div className="stat-note">{remaining !== null ? `${Math.max(0, remaining)} days left` : '—'}</div>
+          <div className="stat-note">
+            {lifetime ? 'never expires' : remaining !== null ? `${Math.max(0, remaining)} days left` : '—'}
+          </div>
         </div>
         <div className="stat">
           <div className="stat-label">Lookups this month</div>

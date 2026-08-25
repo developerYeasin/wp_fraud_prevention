@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { api, formatDate, formatDateTime } from '../lib/api.js';
+import { api, formatDate, formatDateTime, isLifetimeDate } from '../lib/api.js';
 import { Alert, Badge, CopyKey, Empty, Spinner, UsageBar, useAsync } from '../components/ui.jsx';
 
 export default function Licenses() {
@@ -47,7 +47,8 @@ export default function Licenses() {
               <div>
                 <h2>{license.plan?.name || 'License'}</h2>
                 <p className="page-sub">
-                  Issued {formatDate(license.issuedAt)} · expires {formatDate(license.expiresAt)} ·{' '}
+                  Issued {formatDate(license.issuedAt)} ·{' '}
+                  {isLifetimeDate(license.expiresAt) ? 'never expires' : `expires ${formatDate(license.expiresAt)}`} ·{' '}
                   {active.length}/{license.maxDomains} sites used
                 </p>
               </div>

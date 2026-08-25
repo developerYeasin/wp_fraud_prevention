@@ -1,0 +1,6 @@
+[    4791ms] [LOG] JQMIGRATE: Migrate is installed, version 3.4.1 @ https://megadiscountmart.xyz/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1:1
+[   54547ms] [LOG] JQMIGRATE: Migrate is installed, version 3.4.1 @ https://megadiscountmart.xyz/wp-admin/load-scripts.php?c=1&load%5Bchunk_0%5D=wp-hooks,jquery-core,jquery-migrate,utils&ver=7.1:10
+[   55994ms] [VERBOSE] [DOM] Multiple forms should be contained in their own form elements; break up complex forms into ones that represent a single action: (More info: https://goo.gl/9p2vKq) %o @ https://megadiscountmart.xyz/wp-admin/admin.php?page=bizscal-fraud&tab=settings:0
+[ 2816285ms] [LOG] JQMIGRATE: Migrate is installed, version 3.4.1 @ https://megadiscountmart.xyz/wp-admin/load-scripts.php?c=1&load%5Bchunk_0%5D=wp-hooks,jquery-core,jquery-migrate,utils&ver=7.1:10
+[ 2818373ms] [LOG] JQMIGRATE: Migrate is installed, version 3.4.1 @ https://megadiscountmart.xyz/wp-admin/load-scripts.php?c=1&load%5Bchunk_0%5D=wp-hooks,jquery-core,jquery-migrate,utils&ver=7.1:10
+[ 2818703ms] [VERBOSE] [DOM] Multiple forms should be contained in their own form elements; break up complex forms into ones that represent a single action: (More info: https://goo.gl/9p2vKq) %o @ https://megadiscountmart.xyz/wp-admin/admin.php?page=bizscal-fraud&tab=settings:0

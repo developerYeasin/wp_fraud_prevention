@@ -53,8 +53,15 @@ class BFP_License {
 		return self::is_active() && '' !== self::portal_url();
 	}
 
+	/** API base the plugin talks to. Not a page a human should open. */
 	public static function portal_url() {
 		$url = trim( (string) BFP_Settings::get( 'portal_url', '' ) );
+		return '' === $url ? '' : untrailingslashit( $url );
+	}
+
+	/** Where the merchant signs in, for links shown in the admin. */
+	public static function portal_site_url() {
+		$url = trim( (string) BFP_Settings::get( 'portal_site_url', '' ) );
 		return '' === $url ? '' : untrailingslashit( $url );
 	}
 
@@ -87,11 +94,36 @@ class BFP_License {
 		}
 
 		$code = (int) wp_remote_retrieve_response_code( $response );
-		$data = BFP_Utils::json_decode( wp_remote_retrieve_body( $response ) );
+		$raw  = wp_remote_retrieve_body( $response );
+		$data = BFP_Utils::json_decode( $raw );
 
 		if ( $code < 200 || $code >= 300 ) {
-			$message = ! empty( $data['error'] ) ? $data['error'] : sprintf( __( 'Portal returned HTTP %d.', 'bizscal-fraud' ), $code );
+			if ( ! empty( $data['error'] ) ) {
+				$message = $data['error'];
+			} elseif ( in_array( $code, array( 404, 405 ), true ) || ! $data ) {
+				// Not our API answering — almost always a wrong Portal URL.
+				$message = sprintf(
+					/* translators: 1: host, 2: HTTP status */
+					__( 'No Bizscal API found at %1$s (HTTP %2$d). Check the Portal URL in Settings.', 'bizscal-fraud' ),
+					wp_parse_url( $base, PHP_URL_HOST ),
+					$code
+				);
+			} else {
+				/* translators: %d: HTTP status */
+				$message = sprintf( __( 'Portal returned HTTP %d.', 'bizscal-fraud' ), $code );
+			}
 			return new WP_Error( 'bfp_portal_http', $message, array( 'code' => $code, 'body' => $data ) );
+		}
+
+		if ( ! $data ) {
+			return new WP_Error(
+				'bfp_portal_bad_json',
+				sprintf(
+					/* translators: %s: host */
+					__( '%s did not return a valid Bizscal API response. Check the Portal URL in Settings.', 'bizscal-fraud' ),
+					wp_parse_url( $base, PHP_URL_HOST )
+				)
+			);
 		}
 
 		return $data;

@@ -229,26 +229,51 @@ class BFP_Admin {
 		$msg     = isset( $_GET['bfp_msg'] ) ? sanitize_text_field( rawurldecode( wp_unslash( $_GET['bfp_msg'] ) ) ) : '';
 		?>
 		<div class="wrap bfp-wrap">
-			<h1 class="bfp-page-title"><?php esc_html_e( 'Fraud Prevention', 'bizscal-fraud' ); ?></h1>
+			<?php $license = BFP_License::data(); ?>
 
-			<p class="bfp-master">
-				<span class="dashicons dashicons-shield-alt"></span>
-				<a class="bfp-pill <?php echo $enabled ? 'on' : 'off'; ?>"
-					href="<?php echo esc_url( wp_nonce_url( self::url( $tab, array( 'bfp_action' => 'toggle_master' ) ), 'bfp_toggle_master', '_bfpnonce' ) ); ?>">
-					<?php echo $enabled ? esc_html__( 'On', 'bizscal-fraud' ) : esc_html__( 'Off', 'bizscal-fraud' ); ?>
-				</a>
-				<?php if ( BFP_Settings::is_on( 'test_mode' ) ) : ?>
-					<span class="bfp-pill test"><?php esc_html_e( 'Test mode', 'bizscal-fraud' ); ?></span>
-				<?php endif; ?>
-			</p>
+			<div class="bfp-header">
+				<div class="bfp-brand">
+					<span class="bfp-logo" aria-hidden="true">B</span>
+					<div class="bfp-brand-text">
+						<h1><?php esc_html_e( 'Fraud Prevention', 'bizscal-fraud' ); ?></h1>
+						<p>
+							<?php
+							if ( BFP_License::is_active() ) {
+								printf(
+									/* translators: %s: plan name */
+									esc_html__( 'Bizscal · %s plan', 'bizscal-fraud' ),
+									esc_html( $license['plan'] ? $license['plan'] : __( 'Licensed', 'bizscal-fraud' ) )
+								);
+							} else {
+								esc_html_e( 'Bizscal · no license activated', 'bizscal-fraud' );
+							}
+							?>
+						</p>
+					</div>
+				</div>
+
+				<div class="bfp-header-actions">
+					<?php if ( BFP_Settings::is_on( 'test_mode' ) ) : ?>
+						<span class="bfp-pill test"><?php esc_html_e( 'Test mode', 'bizscal-fraud' ); ?></span>
+					<?php endif; ?>
+
+					<a class="bfp-master-toggle <?php echo $enabled ? 'is-on' : 'is-off'; ?>"
+						href="<?php echo esc_url( wp_nonce_url( self::url( $tab, array( 'bfp_action' => 'toggle_master' ) ), 'bfp_toggle_master', '_bfpnonce' ) ); ?>">
+						<span class="bfp-master-dot" aria-hidden="true"></span>
+						<span class="bfp-master-label">
+							<?php echo $enabled ? esc_html__( 'Protection on', 'bizscal-fraud' ) : esc_html__( 'Protection off', 'bizscal-fraud' ); ?>
+						</span>
+					</a>
+				</div>
+			</div>
 
 			<?php if ( $msg ) : ?>
 				<div class="notice notice-success is-dismissible"><p><?php echo esc_html( $msg ); ?></p></div>
 			<?php endif; ?>
 
-			<nav class="nav-tab-wrapper bfp-tabs">
+			<nav class="bfp-tabs">
 				<?php foreach ( self::tabs() as $slug => $label ) : ?>
-					<a class="nav-tab <?php echo $slug === $tab ? 'nav-tab-active' : ''; ?>" href="<?php echo esc_url( self::url( $slug ) ); ?>"><?php echo esc_html( $label ); ?></a>
+					<a class="bfp-tab <?php echo $slug === $tab ? 'is-active' : ''; ?>" href="<?php echo esc_url( self::url( $slug ) ); ?>"><?php echo esc_html( $label ); ?></a>
 				<?php endforeach; ?>
 			</nav>
 
@@ -393,8 +418,8 @@ class BFP_Admin {
 					<a class="button" href="<?php echo esc_url( wp_nonce_url( self::url( 'settings', array( 'bfp_action' => 'license_deactivate' ) ), 'bfp_license_deactivate', '_bfpnonce' ) ); ?>">
 						<?php esc_html_e( 'Release this site', 'bizscal-fraud' ); ?>
 					</a>
-					<?php if ( BFP_License::portal_url() ) : ?>
-						<a class="button" target="_blank" rel="noopener" href="<?php echo esc_url( BFP_License::portal_url() ); ?>">
+					<?php if ( BFP_License::portal_site_url() ) : ?>
+						<a class="button" target="_blank" rel="noopener" href="<?php echo esc_url( BFP_License::portal_site_url() ); ?>">
 							<?php esc_html_e( 'Open portal', 'bizscal-fraud' ); ?>
 						</a>
 					<?php endif; ?>
@@ -408,9 +433,11 @@ class BFP_Admin {
 					<button type="submit" class="button button-primary"><?php esc_html_e( 'Activate', 'bizscal-fraud' ); ?></button>
 				</form>
 				<p class="bfp-hint">
-					<?php esc_html_e( 'Find your key in the portal under Licenses.', 'bizscal-fraud' ); ?>
-					<?php if ( BFP_License::portal_url() ) : ?>
-						<code><?php echo esc_html( BFP_License::portal_url() ); ?></code>
+					<?php esc_html_e( 'Find your key in your Bizscal dashboard, under Licenses.', 'bizscal-fraud' ); ?>
+					<?php if ( BFP_License::portal_site_url() ) : ?>
+						<a target="_blank" rel="noopener" href="<?php echo esc_url( BFP_License::portal_site_url() ); ?>">
+							<?php echo esc_html( BFP_License::portal_site_url() ); ?>
+						</a>
 					<?php endif; ?>
 				</p>
 			<?php endif; ?>
@@ -433,7 +460,8 @@ class BFP_Admin {
 				self::toggle_row( 'trust_proxy', __( 'Trust proxy headers', 'bizscal-fraud' ), __( 'Enable when behind Cloudflare/Nginx so the real client IP is used.', 'bizscal-fraud' ) );
 				self::number_row( 'auto_unblock_days', __( 'Auto-unblock after (days)', 'bizscal-fraud' ), __( '0 = never auto-unblock manual entries.', 'bizscal-fraud' ), 0, 3650 );
 				self::number_row( 'retention_days', __( 'Keep records for (days)', 'bizscal-fraud' ), __( 'Blocked orders and logs older than this are deleted automatically.', 'bizscal-fraud' ), 1, 3650 );
-				self::text_row( 'portal_url', __( 'Portal URL', 'bizscal-fraud' ), __( 'Where your Bizscal account lives. Leave the default unless you self-host.', 'bizscal-fraud' ), 'url', 'https://fraudpreventionapi.bizscal.com' );
+				self::text_row( 'portal_url', __( 'Portal API URL', 'bizscal-fraud' ), __( 'The endpoint this plugin talks to. Leave the default unless you self-host.', 'bizscal-fraud' ), 'url', 'https://fraudpreventionapi.bizscal.com' );
+				self::text_row( 'portal_site_url', __( 'Portal sign-in URL (optional)', 'bizscal-fraud' ), __( 'Where you log in to view licenses and billing. Used only for links on this screen.', 'bizscal-fraud' ), 'url', 'https://portal.example.com' );
 				self::toggle_row( 'prefer_proxy', __( 'Use the portal for API calls', 'bizscal-fraud' ), __( 'Recommended. Courier lookups and Meta events go through your licensed account instead of keys stored on this site.', 'bizscal-fraud' ) );
 				?>
 			</div>

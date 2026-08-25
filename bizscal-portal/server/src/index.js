@@ -4,7 +4,7 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
 
-import { config, isProd } from './config.js';
+import { assertSecureConfig, config, corsOrigins, isProd } from './config.js';
 import { prisma } from './lib/prisma.js';
 import { errorHandler, notFoundHandler } from './middleware/error.js';
 import { authRouter } from './routes/auth.js';
@@ -15,11 +15,27 @@ import { pluginRouter } from './routes/plugin.js';
 import { webhookRouter } from './routes/webhooks.js';
 import { expireOverdue } from './services/licensing.js';
 
+// Fails fast in production if the deployment still holds published secrets.
+assertSecureConfig();
+
 const app = express();
 
 app.set('trust proxy', 1);
 app.use(helmet({ crossOriginResourcePolicy: false }));
-app.use(cors({ origin: isProd ? [config.webUrl] : true, credentials: true }));
+const allowedOrigins = corsOrigins();
+app.use(
+  cors({
+    origin(origin, cb) {
+      // Same-origin and server-to-server calls carry no Origin header.
+      if (!origin) return cb(null, true);
+      if (allowedOrigins && allowedOrigins.includes(origin.replace(/\/+$/, ''))) return cb(null, true);
+      // Never reflect an unknown origin in production.
+      if (!isProd && !allowedOrigins) return cb(null, true);
+      return cb(null, false);
+    },
+    credentials: true,
+  }),
+);
 app.use(morgan(isProd ? 'combined' : 'dev'));
 
 // Stripe signature verification needs the untouched body, so it is mounted
@@ -62,6 +78,7 @@ app.use(errorHandler);
 
 const server = app.listen(config.port, () => {
   console.log(`Bizscal portal API listening on http://localhost:${config.port} (${config.env})`);
+  console.log(`CORS origins: ${allowedOrigins ? allowedOrigins.join(', ') : '(open — development only)'}`);
 });
 
 // Expire lapsed subscriptions hourly, and once at boot.

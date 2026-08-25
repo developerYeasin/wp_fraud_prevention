@@ -84,3 +84,18 @@ export function daysUntil(value) {
   if (!value) return null;
   return Math.ceil((new Date(value).getTime() - Date.now()) / 86400000);
 }
+
+/**
+ * A one-time purchase is stored as a very long billing period, because
+ * entitlement is derived from an end date. Anything past this reads as
+ * "lifetime" rather than a date a century away.
+ */
+export const LIFETIME_THRESHOLD_DAYS = 3650;
+
+export const isLifetimePlan = (plan) => Number(plan?.intervalDays || 0) >= LIFETIME_THRESHOLD_DAYS;
+
+/** True when an expiry date is so far out it should read as "never". */
+export function isLifetimeDate(value) {
+  if (!value) return false;
+  return new Date(value).getTime() - Date.now() > LIFETIME_THRESHOLD_DAYS * 86400000;
+}

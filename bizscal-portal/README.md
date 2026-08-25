@@ -134,9 +134,17 @@ plan means unlimited. Exceeding it returns `429` with `reason: quota_exceeded`.
 > `ENCRYPTION_KEY` makes stored API keys unreadable — re-enter them under
 > **Admin → API keys** afterwards.
 >
-> `NODE_ENV=production` also matters for more than logging: in development the
-> API reflects **any** CORS origin and returns internal error messages in
-> responses.
+> `NODE_ENV=production` also matters for more than logging: it switches on
+> strict CORS and hides internal error messages.
+>
+> The server now **refuses to start in production** if `JWT_SECRET`,
+> `ENCRYPTION_KEY` or `ADMIN_PASSWORD` is a published placeholder, and prints
+> what to fix. In development it warns instead of exiting.
+>
+> CORS is an allowlist: `CORS_ORIGINS` (comma separated) if set, otherwise
+> `WEB_URL`. Origins are only reflected freely in development *and* only when
+> neither is configured, so forgetting `NODE_ENV` no longer opens the API to
+> every website. The boot log prints the active list.
 
 1. Set `NODE_ENV=production`, a real `WEB_URL`, and fresh 64-hex-char secrets
    for `JWT_SECRET` and `ENCRYPTION_KEY`. Change the seeded admin password.

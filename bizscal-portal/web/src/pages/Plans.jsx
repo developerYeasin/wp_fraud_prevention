@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { api, money } from '../lib/api.js';
+import { api, isLifetimePlan, money } from '../lib/api.js';
 import { Alert, Field, Modal, Spinner, useAsync } from '../components/ui.jsx';
 
 /** Checkout dialog — manual providers collect a TrxID, gateways just redirect. */
@@ -115,7 +115,7 @@ export default function Plans() {
       <div className="page-head">
         <div>
           <h1>Plans</h1>
-          <p className="page-sub">Yearly licensing. Cancel any time — your license runs to the end of the period.</p>
+          <p className="page-sub">Start with a free trial, then pay once for a lifetime license.</p>
         </div>
       </div>
 
@@ -134,13 +134,18 @@ export default function Plans() {
               </div>
               <div className="plan-price">
                 {free ? 'Free' : money(plan.priceBdt)}
-                {!free ? <span className="small muted" style={{ fontWeight: 400 }}> / {plan.intervalDays === 365 ? 'year' : `${plan.intervalDays} days`}</span> : null}
+                {!free ? (
+                  <span className="small muted" style={{ fontWeight: 400 }}>
+                    {isLifetimePlan(plan) ? ' one-time' : ` / ${plan.intervalDays === 365 ? 'year' : `${plan.intervalDays} days`}`}
+                  </span>
+                ) : null}
               </div>
               {plan.priceUsd > 0 ? <div className="small muted">≈ {money(plan.priceUsd, 'USD')} international</div> : null}
               {plan.description ? <p className="small muted" style={{ marginTop: 8 }}>{plan.description}</p> : null}
 
               <ul className="plan-features">
                 <li>{plan.maxDomains === 1 ? '1 website' : `${plan.maxDomains} websites`}</li>
+                {isLifetimePlan(plan) ? <li>Never expires</li> : null}
                 <li>
                   {plan.monthlyLookups
                     ? `${plan.monthlyLookups.toLocaleString()} courier lookups / month`
@@ -160,7 +165,7 @@ export default function Plans() {
               ) : (
                 <div className="btn-row">
                   <button className="btn" onClick={() => setCheckout(plan)}>
-                    {isCurrent ? 'Renew' : 'Subscribe'}
+                    {isCurrent ? 'Renew' : isLifetimePlan(plan) ? 'Buy lifetime' : 'Subscribe'}
                   </button>
                   {plan.trialDays > 0 && !trialUsed ? (
                     <button className="btn btn-ghost" disabled={busy === plan.id} onClick={() => startTrial(plan)}>

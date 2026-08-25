@@ -59,6 +59,9 @@ class BFP_Settings {
 
 			// Portal / licensing
 			'portal_url'             => 'https://fraudpreventionapi.bizscal.com',
+			// Where the merchant signs in. Only used for links shown to humans —
+			// the API lives on portal_url, which is not a browsable site.
+			'portal_site_url'        => '',
 			'prefer_proxy'           => 1,       // Route API calls through the portal when licensed.
 
 			// Meta Conversions API (Purchase on confirmation)
@@ -83,6 +86,36 @@ class BFP_Settings {
 			'block_desc_bn'        => 'নিরাপত্তার কারণে আপনার অর্ডারটি আটকে দেওয়া হয়েছে। সহায়তার জন্য আমাদের সাথে যোগাযোগ করুন।',
 			'block_desc_en'        => 'Your order was held for security reasons. Please contact us for assistance.',
 		);
+	}
+
+	/** Hosts that shipped as defaults but were never real endpoints. */
+	protected static function dead_portal_hosts() {
+		return array( 'portal.bizscal.com', 'www.portal.bizscal.com' );
+	}
+
+	/**
+	 * One-off repairs to stored settings. Safe to run on every load; it only
+	 * writes when something actually needs changing.
+	 */
+	public static function maybe_migrate() {
+		$stored = get_option( self::OPTION );
+		if ( ! is_array( $stored ) || empty( $stored['portal_url'] ) ) {
+			return;
+		}
+
+		$host = strtolower( (string) wp_parse_url( $stored['portal_url'], PHP_URL_HOST ) );
+		if ( ! in_array( $host, self::dead_portal_hosts(), true ) ) {
+			return;
+		}
+
+		$defaults               = self::defaults();
+		$stored['portal_url']   = $defaults['portal_url'];
+		update_option( self::OPTION, $stored );
+		self::$cache = null;
+
+		if ( class_exists( 'BFP_Log' ) ) {
+			BFP_Log::add( 'settings_migrated', 'Portal URL moved off the retired placeholder host' );
+		}
 	}
 
 	public static function install_defaults() {
@@ -153,7 +186,8 @@ class BFP_Settings {
 
 		$clean['alert_email']  = isset( $input['alert_email'] ) ? sanitize_email( wp_unslash( $input['alert_email'] ) ) : '';
 		$clean['otp_sms_url']  = isset( $input['otp_sms_url'] ) ? esc_url_raw( wp_unslash( $input['otp_sms_url'] ) ) : '';
-		$clean['portal_url']   = isset( $input['portal_url'] ) ? esc_url_raw( wp_unslash( $input['portal_url'] ) ) : $defaults['portal_url'];
+		$clean['portal_url']      = isset( $input['portal_url'] ) ? esc_url_raw( wp_unslash( $input['portal_url'] ) ) : $defaults['portal_url'];
+		$clean['portal_site_url'] = isset( $input['portal_site_url'] ) ? esc_url_raw( wp_unslash( $input['portal_site_url'] ) ) : '';
 		$clean['otp_sms_method'] = in_array( strtoupper( $clean['otp_sms_method'] ), array( 'GET', 'POST' ), true ) ? strtoupper( $clean['otp_sms_method'] ) : 'GET';
 
 		// Weights and thresholds are percentages.

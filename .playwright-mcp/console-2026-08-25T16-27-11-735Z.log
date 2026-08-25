@@ -1,0 +1,55 @@
+[     173ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:21606
+[     318ms] [WARNING] ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition. @ http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ccca26e0:4414
+[     318ms] [WARNING] ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath. @ http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ccca26e0:4414
+[  435990ms] [VERBOSE] [DOM] Password forms should have (optionally hidden) username fields for accessibility: (More info: https://goo.gl/9p2vKq) %o @ http://localhost:5173/profile:0
+[ 1903856ms] Error: useAuth must be used inside <AuthProvider>
+    at useAuth (http://localhost:5173/src/lib/auth.jsx:82:19)
+    at RequireAuth (http://localhost:5173/src/App.jsx:195:38)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:11594:26)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:14972:21)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:15960:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:3678:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:3703:24)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:3737:39)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:19816:15)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:19249:20)
+[ 1903860ms] Error: useAuth must be used inside <AuthProvider>
+    at useAuth (http://localhost:5173/src/lib/auth.jsx:82:19)
+    at RequireAuth (http://localhost:5173/src/App.jsx:195:38)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:11594:26)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:14972:21)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:15960:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:3678:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:3703:24)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:3737:39)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:19816:15)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:19249:20)
+[ 1903863ms] [ERROR] The above error occurred in the <RequireAuth> component:
+
+    at RequireAuth (http://localhost:5173/src/App.jsx:193:24)
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ccca26e0:4110:5)
+    at Routes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ccca26e0:4580:5)
+    at App
+    at AuthProvider (http://localhost:5173/src/lib/auth.jsx?t=1787677135435:21:32)
+    at Router (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ccca26e0:4523:15)
+    at BrowserRouter (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ccca26e0:5261:5)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries. @ http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:14077
+[ 1903864ms] Error: useAuth must be used inside <AuthProvider>
+    at useAuth (http://localhost:5173/src/lib/auth.jsx:82:19)
+    at RequireAuth (http://localhost:5173/src/App.jsx:195:38)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:11594:26)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:14972:21)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:15960:22)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:19804:22)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:19249:20)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:19188:13)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:19167:15)
+    at recoverFromConcurrentError (http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:18784:28)
+[ 1904295ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:21606
+[ 1904323ms] [WARNING] ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition. @ http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ccca26e0:4414
+[ 1904323ms] [WARNING] ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath. @ http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ccca26e0:4414
+[ 4438146ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=ccca26e0:21606
+[ 4438168ms] [WARNING] ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition. @ http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ccca26e0:4414
+[ 4438168ms] [WARNING] ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath. @ http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ccca26e0:4414

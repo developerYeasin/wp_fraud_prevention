@@ -3,7 +3,7 @@ Contributors: maxblesdigital
 Requires at least: 6.0
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 
 Multi-layer COD fraud prevention for WooCommerce.
@@ -98,6 +98,16 @@ Admin tabs: Settings, Dashboard, Blocked Orders, Block / Allow Lists, Activity L
 * `bfp_send_sms` — action for a custom SMS gateway.
 
 == Changelog ==
+
+= 1.2.1 =
+* Fixed: sites created before this release kept calling a portal host that was
+  never live, so activation failed with HTTP 405. The stored URL is now
+  migrated automatically.
+* Fixed: the "Open portal" button and the key hint pointed at the API endpoint,
+  which is not a browsable page. A separate optional sign-in URL is used for
+  those links.
+* Clearer errors when the Portal URL points somewhere that is not a Bizscal
+  API, instead of a bare HTTP status.
 
 = 1.2.0 =
 * Licensing: activate the site against the Bizscal portal, with seat

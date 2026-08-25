@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Bizscal Fraud Prevention
  * Description: Multi-layer COD fraud prevention for WooCommerce — honeypot, IP rate limit, device fingerprint, cooldown, phone order limits, courier history, VPN detection, risk scoring, Smart OTP, alerts and webhooks.
- * Version:     1.2.0
+ * Version:     1.2.1
  * Author:      Maxbles Digital
  * Text Domain: bizscal-fraud
  * Requires PHP: 7.4
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BFP_VERSION', '1.2.0' );
+define( 'BFP_VERSION', '1.2.1' );
 define( 'BFP_FILE', __FILE__ );
 define( 'BFP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BFP_URL', plugin_dir_url( __FILE__ ) );
@@ -61,6 +61,7 @@ add_action( 'bfp_cleanup_event', array( 'BFP_Lists', 'auto_unblock' ) );
 
 add_action( 'plugins_loaded', function () {
 	BFP_DB::maybe_upgrade();
+	BFP_Settings::maybe_migrate();
 	// Existing installs never ran the activation hook for the retry queue.
 	bfp_schedule_cron();
 	BFP_Admin::init();
