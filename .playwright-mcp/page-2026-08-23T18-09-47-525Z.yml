@@ -1,0 +1,23 @@
+- generic [ref=e4]:
+  - generic [ref=e5]:
+    - generic [ref=e6]:
+      - generic [ref=e7]: B
+      - generic [ref=e8]:
+        - generic [ref=e9]: Bizscal
+        - generic [ref=e10]: Fraud Prevention
+    - heading "Welcome back" [level=1] [ref=e11]
+    - paragraph [ref=e12]: Sign in to manage your licenses and subscription.
+  - generic [ref=e13]:
+    - generic [ref=e14]:
+      - generic [ref=e15]: Email
+      - textbox "Email" [ref=e16]:
+        - /placeholder: you@yourstore.com
+    - generic [ref=e17]:
+      - generic [ref=e18]: Password
+      - textbox "Password" [ref=e19]:
+        - /placeholder: ••••••••
+    - button "Sign in" [ref=e20] [cursor=pointer]
+  - generic [ref=e21]:
+    - text: New here?
+    - link "Create an account" [ref=e22] [cursor=pointer]:
+      - /url: /register

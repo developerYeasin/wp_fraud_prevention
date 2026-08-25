@@ -1,0 +1,106 @@
+- generic [ref=f14e4]:
+  - complementary [ref=f14e5]:
+    - generic [ref=f14e6]:
+      - generic [ref=f14e7]: B
+      - generic [ref=f14e8]:
+        - generic [ref=f14e9]: Bizscal
+        - generic [ref=f14e10]: Fraud Prevention
+    - navigation [ref=f14e11]:
+      - generic [ref=f14e12]: My account
+      - link "Dashboard" [ref=f14e13] [cursor=pointer]:
+        - /url: /
+      - link "Licenses & sites" [ref=f14e14] [cursor=pointer]:
+        - /url: /licenses
+      - link "Courier lookup" [ref=f14e15] [cursor=pointer]:
+        - /url: /courier
+      - link "Plans" [ref=f14e16] [cursor=pointer]:
+        - /url: /plans
+      - link "Billing" [ref=f14e17] [cursor=pointer]:
+        - /url: /billing
+      - link "Profile" [ref=f14e18] [cursor=pointer]:
+        - /url: /profile
+      - generic [ref=f14e19]: Administration
+      - link "Overview" [ref=f14e20] [cursor=pointer]:
+        - /url: /admin
+      - link "Clients" [ref=f14e22] [cursor=pointer]:
+        - /url: /admin/users
+      - link "Licenses" [ref=f14e23] [cursor=pointer]:
+        - /url: /admin/licenses
+      - link "Payments" [ref=f14e24] [cursor=pointer]:
+        - /url: /admin/payments
+      - link "Plans" [ref=f14e25] [cursor=pointer]:
+        - /url: /admin/plans
+      - link "API keys" [ref=f14e26] [cursor=pointer]:
+        - /url: /admin/api-keys
+      - link "Usage log" [ref=f14e27] [cursor=pointer]:
+        - /url: /admin/usage
+    - generic [ref=f14e28]:
+      - generic [ref=f14e29]: Bizscal Admin
+      - generic [ref=f14e30]: admin@bizscal.com
+      - button "Sign out" [ref=f14e31] [cursor=pointer]
+  - main [ref=f14e32]:
+    - generic [ref=f14e33]:
+      - generic [ref=f14e34]:
+        - heading "API keys" [level=1] [ref=f14e35]
+        - paragraph [ref=f14e36]: The bdcourier key lives here, not on client sites — every lookup is proxied through this server.
+      - button "Add key" [ref=f14e37] [cursor=pointer]
+    - table [ref=f14e40]:
+      - rowgroup [ref=f14e41]:
+        - row [ref=f14e42]:
+          - columnheader "Provider" [ref=f14e43]
+          - columnheader "Label" [ref=f14e44]
+          - columnheader "Key" [ref=f14e45]
+          - columnheader "State" [ref=f14e46]
+          - columnheader "Last used" [ref=f14e47]
+          - columnheader [ref=f14e48]
+      - rowgroup [ref=f14e49]:
+        - row [ref=f14e50]:
+          - cell "BDCOURIER" [ref=f14e51]
+          - cell "bdcourier.com (seeded from .env)" [ref=f14e52]
+          - cell "bdc_…xepv" [ref=f14e53]
+          - cell "active" [ref=f14e54]
+          - cell "Aug 24, 2026, 12:00 AM" [ref=f14e56]
+          - cell [ref=f14e57]:
+            - generic [ref=f14e58]:
+              - button "Disable" [ref=f14e59] [cursor=pointer]
+              - button "Edit" [ref=f14e60] [cursor=pointer]
+              - button "Delete" [ref=f14e61] [cursor=pointer]
+    - generic [ref=f14e62]:
+      - heading "Test the live key" [level=2] [ref=f14e63]
+      - paragraph [ref=f14e64]: Runs a real bdcourier lookup, bypassing the cache. Does not count against any client's quota.
+      - generic [ref=f14e65]:
+        - generic [ref=f14e66]:
+          - generic [ref=f14e67]: Phone number
+          - textbox "01XXXXXXXXX" [ref=f14e68]: "01834886669"
+        - button "Run test" [ref=f14e69] [cursor=pointer]
+    - generic [ref=f14e71]:
+      - generic [ref=f14e72]:
+        - generic [ref=f14e73]:
+          - heading "Add API key" [level=2] [ref=f14e74]
+          - paragraph [ref=f14e75]: Secrets are encrypted at rest and never sent back to the browser.
+        - button "Close" [ref=f14e76] [cursor=pointer]
+      - generic [ref=f14e77]:
+        - generic [ref=f14e78]:
+          - generic [ref=f14e79]: Provider
+          - combobox "Provider" [ref=f14e80]:
+            - option "BDCOURIER — courier history lookups" [selected]
+        - generic [ref=f14e81]:
+          - generic [ref=f14e82]: Label
+          - textbox "Label Just for you, e.g. which account it belongs to." [ref=f14e83]:
+            - /placeholder: bdcourier.com — main account
+            - text: admin@bizscal.com
+          - generic [ref=f14e84]: Just for you, e.g. which account it belongs to.
+        - generic [ref=f14e85]:
+          - generic [ref=f14e86]: Secret
+          - generic [ref=f14e87]:
+            - textbox "Secret Hide password Paste the bearer token from your bdcourier dashboard." [active] [ref=f14e100]:
+              - /placeholder: bdc_...
+              - text: Admin@12345
+            - button "Hide password" [pressed] [ref=f14e101] [cursor=pointer]
+          - generic [ref=f14e93]: Paste the bearer token from your bdcourier dashboard.
+        - generic [ref=f14e94]:
+          - checkbox "Make this the live key (disables any other key for this provider)" [checked] [ref=f14e95]
+          - generic [ref=f14e96]: Make this the live key (disables any other key for this provider)
+        - generic [ref=f14e97]:
+          - button "Save key" [ref=f14e98] [cursor=pointer]
+          - button "Cancel" [ref=f14e99] [cursor=pointer]

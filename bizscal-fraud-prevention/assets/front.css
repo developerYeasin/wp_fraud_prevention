@@ -1,0 +1,12 @@
+/* The honeypot must be reachable for bots but invisible to people. */
+.bfp-hp-wrap { position: absolute !important; left: -9999px !important; top: auto !important; width: 1px; height: 1px; overflow: hidden; }
+
+.bfp-otp-box { border: 1px solid #f0d68a; background: #fffaf0; border-radius: 8px; padding: 14px 16px; margin: 14px 0; }
+.bfp-otp-title { font-weight: 700; margin: 0 0 4px; }
+.bfp-otp-desc { margin: 0 0 10px; font-size: 13px; color: #555; }
+.bfp-otp-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.bfp-otp-row input { max-width: 160px; letter-spacing: 4px; text-align: center; }
+.bfp-otp-msg { margin: 8px 0 0; font-size: 13px; min-height: 18px; }
+
+.bfp-block-title { font-weight: 700; display: inline-block; margin-bottom: 4px; }
+.bfp-block-desc { font-size: 13px; }

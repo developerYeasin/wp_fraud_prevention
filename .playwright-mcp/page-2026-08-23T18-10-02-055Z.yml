@@ -1,0 +1,42 @@
+- generic [ref=e23]:
+  - complementary [ref=e24]:
+    - generic [ref=e25]:
+      - generic [ref=e26]: B
+      - generic [ref=e27]:
+        - generic [ref=e28]: Bizscal
+        - generic [ref=e29]: Fraud Prevention
+    - navigation [ref=e30]:
+      - generic [ref=e31]: My account
+      - link "Dashboard" [ref=e32] [cursor=pointer]:
+        - /url: /
+      - link "Licenses & sites" [ref=e33] [cursor=pointer]:
+        - /url: /licenses
+      - link "Courier lookup" [ref=e34] [cursor=pointer]:
+        - /url: /courier
+      - link "Plans" [ref=e35] [cursor=pointer]:
+        - /url: /plans
+      - link "Billing" [ref=e36] [cursor=pointer]:
+        - /url: /billing
+      - link "Profile" [ref=e37] [cursor=pointer]:
+        - /url: /profile
+      - generic [ref=e38]: Administration
+      - link "Overview" [ref=e39] [cursor=pointer]:
+        - /url: /admin
+      - link "Clients" [ref=e41] [cursor=pointer]:
+        - /url: /admin/users
+      - link "Licenses" [ref=e42] [cursor=pointer]:
+        - /url: /admin/licenses
+      - link "Payments" [ref=e43] [cursor=pointer]:
+        - /url: /admin/payments
+      - link "Plans" [ref=e44] [cursor=pointer]:
+        - /url: /admin/plans
+      - link "API keys" [ref=e45] [cursor=pointer]:
+        - /url: /admin/api-keys
+      - link "Usage log" [ref=e46] [cursor=pointer]:
+        - /url: /admin/usage
+    - generic [ref=e47]:
+      - generic [ref=e48]: Bizscal Admin
+      - generic [ref=e49]: admin@bizscal.com
+      - button "Sign out" [ref=e50] [cursor=pointer]
+  - main [ref=e51]:
+    - generic [ref=e52]: Loading…

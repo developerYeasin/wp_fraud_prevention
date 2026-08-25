@@ -1,0 +1,173 @@
+- generic [ref=f19e3]:
+  - banner [ref=f19e4]:
+    - generic [ref=f19e5]:
+      - link "B Bizscal Fraud Prevention" [ref=f19e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f19e7]:
+          - generic [ref=f19e8]: B
+          - generic [ref=f19e9]:
+            - generic [ref=f19e10]: Bizscal
+            - generic [ref=f19e11]: Fraud Prevention
+      - navigation [ref=f19e12]:
+        - link "Features" [ref=f19e13] [cursor=pointer]:
+          - /url: "#features"
+        - link "How it works" [ref=f19e14] [cursor=pointer]:
+          - /url: "#how"
+        - link "Pricing" [ref=f19e15] [cursor=pointer]:
+          - /url: "#pricing"
+        - link "FAQ" [ref=f19e16] [cursor=pointer]:
+          - /url: "#faq"
+      - generic [ref=f19e17]:
+        - group "Language" [ref=f19e18]:
+          - button "EN" [pressed] [ref=f19e19] [cursor=pointer]
+          - button "বাংলা" [ref=f19e20] [cursor=pointer]
+        - link "Sign in" [ref=f19e21] [cursor=pointer]:
+          - /url: /login
+        - link "Start free trial" [ref=f19e22] [cursor=pointer]:
+          - /url: /register
+  - main [ref=f19e23]:
+    - generic [ref=f19e24]:
+      - generic [ref=f19e25]:
+        - generic [ref=f19e26]: For WooCommerce COD stores in Bangladesh
+        - heading "Stop losing money on fake COD orders" [level=1] [ref=f19e27]
+        - paragraph [ref=f19e28]: Bizscal blocks fraudulent cash-on-delivery orders before they reach your courier, and only sends the Meta Purchase event once an order is actually confirmed — so your pixel learns from real buyers, not fake ones.
+        - generic [ref=f19e29]:
+          - link "Start free trial" [ref=f19e30] [cursor=pointer]:
+            - /url: /register
+          - link "How it works" [ref=f19e31] [cursor=pointer]:
+            - /url: "#how"
+        - paragraph [ref=f19e32]: Free 7-day trial · No card required · Works with any WooCommerce theme
+      - generic [ref=f19e34]:
+        - emphasis [ref=f19e39]: Orders — WooCommerce
+        - table [ref=f19e40]:
+          - rowgroup [ref=f19e41]:
+            - row [ref=f19e42]:
+              - columnheader [ref=f19e43]: Order
+              - columnheader [ref=f19e44]: Total
+              - columnheader [ref=f19e45]: Success ratio
+              - columnheader [ref=f19e46]: Status
+          - rowgroup [ref=f19e47]:
+            - row [ref=f19e48]:
+              - cell [ref=f19e49]: "#1042"
+              - cell [ref=f19e50]: ৳919
+              - cell [ref=f19e51]:
+                - generic [ref=f19e52]: 100%
+              - cell [ref=f19e53]:
+                - generic [ref=f19e54]: pending
+            - row [ref=f19e55]:
+              - cell [ref=f19e56]: "#1041"
+              - cell [ref=f19e57]: ৳1,450
+              - cell [ref=f19e58]:
+                - generic [ref=f19e59]: 67%
+              - cell [ref=f19e60]:
+                - generic [ref=f19e61]: confirmed
+            - row [ref=f19e62]:
+              - cell [ref=f19e63]: "#1040"
+              - cell [ref=f19e64]: ৳780
+              - cell [ref=f19e65]:
+                - generic [ref=f19e66]: 14%
+              - cell [ref=f19e67]:
+                - generic [ref=f19e68]: blocked
+    - generic [ref=f19e70]:
+      - heading "One fake order costs you three times" [level=2] [ref=f19e71]
+      - generic [ref=f19e72]:
+        - generic [ref=f19e73]:
+          - generic [ref=f19e74]: "1"
+          - heading "Delivery charge burned" [level=3] [ref=f19e75]
+          - paragraph [ref=f19e76]: You pay the courier both ways on every parcel that comes back.
+        - generic [ref=f19e77]:
+          - generic [ref=f19e78]: "2"
+          - heading "Stock sits in transit" [level=3] [ref=f19e79]
+          - paragraph [ref=f19e80]: Products locked in a returning parcel are products you cannot sell.
+        - generic [ref=f19e81]:
+          - generic [ref=f19e82]: "3"
+          - heading "Your pixel learns wrong" [level=3] [ref=f19e83]
+          - paragraph [ref=f19e84]: A Purchase event on a fake order teaches Meta to find more people like that buyer.
+    - generic [ref=f19e86]:
+      - heading "Everything in one plugin" [level=2] [ref=f19e87]
+      - paragraph [ref=f19e88]: Seven fraud layers, courier history and confirmed-order tracking — all from your WordPress admin.
+      - generic [ref=f19e89]:
+        - generic [ref=f19e90]:
+          - heading "Courier success ratio" [level=3] [ref=f19e91]
+          - paragraph [ref=f19e92]: See a customer’s delivery history across Pathao, SteadFast, RedX, PaperFly, ParcelDex and CourrierFast before you ship. A colour-coded ratio sits right on your orders list.
+        - generic [ref=f19e93]:
+          - heading "Multi-layer risk scoring" [level=3] [ref=f19e94]
+          - paragraph [ref=f19e95]: Honeypot, IP rate limit, device fingerprint, order cooldown, phone order limits, courier history and VPN detection — each with its own weight in a single risk score.
+        - generic [ref=f19e96]:
+          - heading "Confirmed-order Meta tracking" [level=3] [ref=f19e97]
+          - paragraph [ref=f19e98]: The Purchase event fires through the Conversions API only when you confirm the order, never at checkout. Cancelled and unconfirmed orders never reach your pixel.
+        - generic [ref=f19e99]:
+          - heading "Smart OTP" [level=3] [ref=f19e100]
+          - paragraph [ref=f19e101]: Borderline orders get an SMS verification step instead of a hard block, so real customers still get through.
+        - generic [ref=f19e102]:
+          - heading "Block & allow lists" [level=3] [ref=f19e103]
+          - paragraph [ref=f19e104]: Ban a phone, IP or device permanently, or whitelist your regulars. Returned parcels can add the number automatically via courier webhooks.
+        - generic [ref=f19e105]:
+          - heading "Full audit trail" [level=3] [ref=f19e106]
+          - paragraph [ref=f19e107]: Every block, OTP, lookup and Meta event is logged with its reason, so you can tune the rules instead of guessing.
+    - generic [ref=f19e109]:
+      - heading "How it works" [level=2] [ref=f19e110]
+      - list [ref=f19e111]:
+        - listitem [ref=f19e112]:
+          - generic [ref=f19e113]: "1"
+          - generic [ref=f19e114]:
+            - heading "Install and activate" [level=3] [ref=f19e115]
+            - paragraph [ref=f19e116]: Add the plugin to WordPress, paste your license key, press Activate.
+        - listitem [ref=f19e117]:
+          - generic [ref=f19e118]: "2"
+          - generic [ref=f19e119]:
+            - heading "Turn on the layers" [level=3] [ref=f19e120]
+            - paragraph [ref=f19e121]: Start in test mode to watch what would be blocked, then switch it live.
+        - listitem [ref=f19e122]:
+          - generic [ref=f19e123]: "3"
+          - generic [ref=f19e124]:
+            - heading "Confirm your orders" [level=3] [ref=f19e125]
+            - paragraph [ref=f19e126]: Call the customer as usual. The moment you mark the order Confirmed, the Purchase event goes to Meta.
+        - listitem [ref=f19e127]:
+          - generic [ref=f19e128]: "4"
+          - generic [ref=f19e129]:
+            - heading "Watch the waste drop" [level=3] [ref=f19e130]
+            - paragraph [ref=f19e131]: Fake orders get stopped at checkout, and your ad spend chases buyers who actually receive parcels.
+    - generic [ref=f19e133]:
+      - heading "Simple yearly pricing" [level=2] [ref=f19e134]
+      - paragraph [ref=f19e135]: Every plan includes all fraud layers. Pick one by how many sites and lookups you need.
+      - paragraph [ref=f19e136]: Pricing is loading — or sign up to see current plans.
+    - generic [ref=f19e138]:
+      - heading "Questions" [level=2] [ref=f19e139]
+      - generic [ref=f19e140]:
+        - group [ref=f19e141]:
+          - generic "Do I need my own bdcourier API key? +" [ref=f19e142] [cursor=pointer]
+        - group [ref=f19e143]:
+          - generic "Will this block real customers? +" [ref=f19e144] [cursor=pointer]
+        - group [ref=f19e145]:
+          - generic "What happens to the Meta Purchase event? +" [ref=f19e146] [cursor=pointer]
+        - group [ref=f19e147]:
+          - generic "Will it double-count with my existing pixel? +" [ref=f19e148] [cursor=pointer]
+        - group [ref=f19e149]:
+          - generic "Can I use one license on several stores? +" [ref=f19e150] [cursor=pointer]
+        - group [ref=f19e151]:
+          - generic "How do I pay? +" [ref=f19e152] [cursor=pointer]
+    - generic [ref=f19e154]:
+      - heading "Try it on your store this week" [level=2] [ref=f19e155]
+      - paragraph [ref=f19e156]: Seven days free, every feature unlocked. If it does not pay for itself, walk away.
+      - link "Start free trial" [ref=f19e157] [cursor=pointer]:
+        - /url: /register
+  - contentinfo [ref=f19e158]:
+    - generic [ref=f19e159]:
+      - generic [ref=f19e160]:
+        - generic [ref=f19e161]:
+          - generic [ref=f19e162]: B
+          - generic [ref=f19e163]:
+            - generic [ref=f19e164]: Bizscal
+            - generic [ref=f19e165]: Fraud Prevention
+        - paragraph [ref=f19e166]: COD fraud prevention for WooCommerce
+      - generic [ref=f19e167]:
+        - link "Features" [ref=f19e168] [cursor=pointer]:
+          - /url: "#features"
+        - link "Pricing" [ref=f19e169] [cursor=pointer]:
+          - /url: "#pricing"
+        - link "FAQ" [ref=f19e170] [cursor=pointer]:
+          - /url: "#faq"
+        - link "Sign in" [ref=f19e171] [cursor=pointer]:
+          - /url: /login
+    - generic [ref=f19e172]: © 2026 Bizscal · Maxbles Digital. All rights reserved.

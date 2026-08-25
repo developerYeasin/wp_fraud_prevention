@@ -1,0 +1,158 @@
+- generic [ref=f21e3]:
+  - banner [ref=f21e4]:
+    - generic [ref=f21e5]:
+      - link "B Bizscal" [ref=f21e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f21e7]:
+          - generic [ref=f21e8]: B
+          - generic [ref=f21e9]: Bizscal
+      - generic [ref=f21e11]:
+        - group "Language" [ref=f21e12]:
+          - button "EN" [ref=f21e13] [cursor=pointer]
+          - button "বাংলা" [pressed] [ref=f21e14] [cursor=pointer]
+        - link "ফ্রি ট্রায়াল" [ref=f21e15] [cursor=pointer]:
+          - /url: /register
+  - main [ref=f21e17]:
+    - generic [ref=f21e18]:
+      - generic [ref=f21e19]:
+        - generic [ref=f21e20]: বাংলাদেশের WooCommerce COD স্টোরের জন্য
+        - heading "ফেক অর্ডারে আর লস নয়" [level=1] [ref=f21e21]
+        - paragraph [ref=f21e22]: Bizscal ফেক ক্যাশ-অন-ডেলিভারি অর্ডার কুরিয়ারে যাওয়ার আগেই আটকায়, আর Meta-তে Purchase ইভেন্ট পাঠায় শুধু অর্ডার কনফার্ম হওয়ার পর — তাই আপনার পিক্সেল আসল ক্রেতা থেকে শেখে, ফেক অর্ডার থেকে নয়।
+        - generic [ref=f21e23]:
+          - link "ফ্রি ট্রায়াল শুরু করুন" [ref=f21e24] [cursor=pointer]:
+            - /url: /register
+          - link "যেভাবে কাজ করে" [ref=f21e25] [cursor=pointer]:
+            - /url: "#how"
+        - paragraph [ref=f21e26]: ৭ দিনের ফ্রি ট্রায়াল · কার্ড লাগবে না · যেকোনো WooCommerce থিমে চলে
+      - generic [ref=f21e28]:
+        - emphasis [ref=f21e33]: Orders — WooCommerce
+        - table [ref=f21e34]:
+          - rowgroup [ref=f21e35]:
+            - row [ref=f21e36]:
+              - columnheader [ref=f21e37]: Order
+              - columnheader [ref=f21e38]: Total
+              - columnheader [ref=f21e39]: Success ratio
+              - columnheader [ref=f21e40]: Status
+          - rowgroup [ref=f21e41]:
+            - row [ref=f21e42]:
+              - cell [ref=f21e43]: "#1042"
+              - cell [ref=f21e44]: ৳919
+              - cell [ref=f21e45]:
+                - generic [ref=f21e46]: 100%
+              - cell [ref=f21e47]:
+                - generic [ref=f21e48]: pending
+            - row [ref=f21e49]:
+              - cell [ref=f21e50]: "#1041"
+              - cell [ref=f21e51]: ৳1,450
+              - cell [ref=f21e52]:
+                - generic [ref=f21e53]: 67%
+              - cell [ref=f21e54]:
+                - generic [ref=f21e55]: confirmed
+            - row [ref=f21e56]:
+              - cell [ref=f21e57]: "#1040"
+              - cell [ref=f21e58]: ৳780
+              - cell [ref=f21e59]:
+                - generic [ref=f21e60]: 14%
+              - cell [ref=f21e61]:
+                - generic [ref=f21e62]: blocked
+    - generic [ref=f21e64]:
+      - heading "একটা ফেক অর্ডারে তিনবার লস" [level=2] [ref=f21e65]
+      - generic [ref=f21e66]:
+        - generic [ref=f21e67]:
+          - generic [ref=f21e68]: "1"
+          - heading "ডেলিভারি খরচ নষ্ট" [level=3] [ref=f21e69]
+          - paragraph [ref=f21e70]: পার্সেল ফেরত এলে কুরিয়ারকে দুই দিকের চার্জই দিতে হয়।
+        - generic [ref=f21e71]:
+          - generic [ref=f21e72]: "2"
+          - heading "স্টক আটকে থাকে" [level=3] [ref=f21e73]
+          - paragraph [ref=f21e74]: ফেরত আসা পার্সেলে আটকে থাকা পণ্য আপনি বিক্রি করতে পারছেন না।
+        - generic [ref=f21e75]:
+          - generic [ref=f21e76]: "3"
+          - heading "পিক্সেল ভুল শেখে" [level=3] [ref=f21e77]
+          - paragraph [ref=f21e78]: ফেক অর্ডারের Purchase ইভেন্ট Meta-কে আরও এমন ক্রেতা খুঁজতে শেখায়।
+    - generic [ref=f21e80]:
+      - heading "সবকিছু এক প্লাগইনে" [level=2] [ref=f21e81]
+      - paragraph [ref=f21e82]: সাতটি ফ্রড লেয়ার, কুরিয়ার হিস্ট্রি আর কনফার্মড-অর্ডার ট্র্যাকিং — সবই আপনার WordPress অ্যাডমিন থেকে।
+      - generic [ref=f21e83]:
+        - generic [ref=f21e84]:
+          - heading "কুরিয়ার সাকসেস রেশিও" [level=3] [ref=f21e85]
+          - paragraph [ref=f21e86]: পণ্য পাঠানোর আগেই দেখুন কাস্টমারের ডেলিভারি হিস্ট্রি — Pathao, SteadFast, RedX, PaperFly, ParcelDex, CourrierFast জুড়ে। রঙসহ রেশিও অর্ডার লিস্টেই দেখাবে।
+        - generic [ref=f21e87]:
+          - heading "মাল্টি-লেয়ার রিস্ক স্কোরিং" [level=3] [ref=f21e88]
+          - paragraph [ref=f21e89]: হানিপট, IP রেট লিমিট, ডিভাইস ফিঙ্গারপ্রিন্ট, কুলডাউন, ফোন অর্ডার লিমিট, কুরিয়ার হিস্ট্রি ও VPN ডিটেকশন — প্রতিটির আলাদা ওয়েট নিয়ে একটাই রিস্ক স্কোর।
+        - generic [ref=f21e90]:
+          - heading "কনফার্মড-অর্ডার Meta ট্র্যাকিং" [level=3] [ref=f21e91]
+          - paragraph [ref=f21e92]: Conversion API দিয়ে Purchase ইভেন্ট যায় শুধু অর্ডার কনফার্ম করলে, চেকআউটে নয়। বাতিল বা অকনফার্মড অর্ডার কখনো পিক্সেলে পৌঁছায় না।
+        - generic [ref=f21e93]:
+          - heading "স্মার্ট OTP" [level=3] [ref=f21e94]
+          - paragraph [ref=f21e95]: সন্দেহজনক অর্ডার সরাসরি ব্লক না করে SMS ভেরিফিকেশন চায়, তাই আসল কাস্টমার আটকায় না।
+        - generic [ref=f21e96]:
+          - heading "ব্লক ও অ্যালাউ লিস্ট" [level=3] [ref=f21e97]
+          - paragraph [ref=f21e98]: ফোন, IP বা ডিভাইস স্থায়ীভাবে ব্লক করুন, কিংবা নিয়মিত ক্রেতাদের হোয়াইটলিস্ট করুন। ফেরত পার্সেল থেকে নম্বর আপনাআপনি ব্লক লিস্টে যেতে পারে।
+        - generic [ref=f21e99]:
+          - heading "পূর্ণ অ্যাক্টিভিটি লগ" [level=3] [ref=f21e100]
+          - paragraph [ref=f21e101]: প্রতিটি ব্লক, OTP, লুকআপ ও Meta ইভেন্ট কারণসহ লগ হয় — অনুমান না করে নিয়ম ঠিক করতে পারবেন।
+    - generic [ref=f21e103]:
+      - heading "যেভাবে কাজ করে" [level=2] [ref=f21e104]
+      - list [ref=f21e105]:
+        - listitem [ref=f21e106]:
+          - generic [ref=f21e107]: "1"
+          - generic [ref=f21e108]:
+            - heading "ইনস্টল ও অ্যাক্টিভেট" [level=3] [ref=f21e109]
+            - paragraph [ref=f21e110]: WordPress-এ প্লাগইন যোগ করুন, লাইসেন্স কী বসান, Activate চাপুন।
+        - listitem [ref=f21e111]:
+          - generic [ref=f21e112]: "2"
+          - generic [ref=f21e113]:
+            - heading "লেয়ার চালু করুন" [level=3] [ref=f21e114]
+            - paragraph [ref=f21e115]: প্রথমে টেস্ট মোডে দেখুন কী কী ব্লক হতো, তারপর লাইভ করুন।
+        - listitem [ref=f21e116]:
+          - generic [ref=f21e117]: "3"
+          - generic [ref=f21e118]:
+            - heading "অর্ডার কনফার্ম করুন" [level=3] [ref=f21e119]
+            - paragraph [ref=f21e120]: আগের মতোই কল করুন। Confirmed মার্ক করার সাথে সাথে Purchase ইভেন্ট Meta-তে যাবে।
+        - listitem [ref=f21e121]:
+          - generic [ref=f21e122]: "4"
+          - generic [ref=f21e123]:
+            - heading "লস কমতে দেখুন" [level=3] [ref=f21e124]
+            - paragraph [ref=f21e125]: ফেক অর্ডার চেকআউটেই আটকাবে, আর আপনার অ্যাড খরচ যাবে আসল ক্রেতাদের পেছনে।
+    - generic [ref=f21e127]:
+      - heading "সহজ ইয়ারলি প্রাইসিং" [level=2] [ref=f21e128]
+      - paragraph [ref=f21e129]: সব প্ল্যানেই সব ফ্রড লেয়ার আছে। কয়টা সাইট আর কত লুকআপ লাগবে সেই অনুযায়ী বেছে নিন।
+      - paragraph [ref=f21e130]: প্রাইসিং লোড হচ্ছে — অথবা সাইন আপ করে দেখুন।
+    - generic [ref=f21e132]:
+      - heading "সাধারণ প্রশ্ন" [level=2] [ref=f21e133]
+      - generic [ref=f21e134]:
+        - group [ref=f21e135]:
+          - generic "নিজের bdcourier API key লাগবে? +" [ref=f21e136] [cursor=pointer]
+        - group [ref=f21e137]:
+          - generic "আসল কাস্টমার ব্লক হয়ে যাবে না তো? +" [ref=f21e138] [cursor=pointer]
+        - group [ref=f21e139]:
+          - generic "Meta Purchase ইভেন্টের কী হয়? +" [ref=f21e140] [cursor=pointer]
+        - group [ref=f21e141]:
+          - generic "আমার পিক্সেলের সাথে ডাবল কাউন্ট হবে? +" [ref=f21e142] [cursor=pointer]
+        - group [ref=f21e143]:
+          - generic "একটা লাইসেন্স কয়টা সাইটে চলবে? +" [ref=f21e144] [cursor=pointer]
+        - group [ref=f21e145]:
+          - generic "পেমেন্ট কীভাবে করব? +" [ref=f21e146] [cursor=pointer]
+    - generic [ref=f21e148]:
+      - heading "এই সপ্তাহেই আপনার স্টোরে দেখুন" [level=2] [ref=f21e149]
+      - paragraph [ref=f21e150]: সাত দিন ফ্রি, সব ফিচার খোলা। কাজে না লাগলে ছেড়ে দিন।
+      - link "ফ্রি ট্রায়াল শুরু করুন" [ref=f21e151] [cursor=pointer]:
+        - /url: /register
+  - contentinfo [ref=f21e152]:
+    - generic [ref=f21e153]:
+      - generic [ref=f21e154]:
+        - generic [ref=f21e155]:
+          - generic [ref=f21e156]: B
+          - generic [ref=f21e157]: Bizscal
+        - paragraph [ref=f21e159]: WooCommerce-এর জন্য COD ফ্রড প্রিভেনশন
+      - generic [ref=f21e160]:
+        - link "ফিচার" [ref=f21e161] [cursor=pointer]:
+          - /url: "#features"
+        - link "প্রাইসিং" [ref=f21e162] [cursor=pointer]:
+          - /url: "#pricing"
+        - link "প্রশ্ন" [ref=f21e163] [cursor=pointer]:
+          - /url: "#faq"
+        - link "সাইন ইন" [ref=f21e164] [cursor=pointer]:
+          - /url: /login
+    - generic [ref=f21e165]: © 2026 Bizscal · Maxbles Digital. সর্বস্বত্ব সংরক্ষিত।
